@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="so">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GTB Somali Wallet</title>
+<title>Somali Wallet 🇸🇴</title>
+
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
+ padding:20px;
  background:#080d18;
  color:white;
  font-family:Arial,sans-serif;
- padding:22px;
 }
 header{
  display:flex;
@@ -19,7 +20,7 @@ header{
  align-items:center;
 }
 .logo{font-size:27px;font-weight:bold;color:#36d6a0}
-.profile{background:#192438;padding:12px;border-radius:50%}
+.profile{font-size:25px}
 .card{
  background:linear-gradient(135deg,#087c68,#123b55);
  padding:25px;
@@ -27,48 +28,64 @@ header{
  margin-top:30px;
 }
 .label{color:#c9e9df}
-.balance{font-size:38px;font-weight:bold;margin:15px 0}
+.balance{font-size:42px;font-weight:bold;margin:15px 0}
 .actions{
  display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
  margin-top:25px;
 }
 .action{
- background:#172235;
- padding:15px 5px;
+ background:#192438;
+ padding:22px 8px;
+ border-radius:18px;
  text-align:center;
- border-radius:15px;
- font-size:13px;
+ font-size:18px;
+ cursor:pointer;
 }
-.icon{font-size:23px;margin-bottom:9px}
-h3{margin-top:35px}
+h2{margin-top:35px}
 .method{
- background:#172235;
- padding:18px;
+ background:#192438;
+ padding:22px;
  margin:12px 0;
- border-radius:14px;
- display:flex;
- justify-content:space-between;
-}
-.bottom{
- position:fixed;
- bottom:0;left:0;right:0;
- background:#111b2b;
- padding:20px;
- display:flex;
- justify-content:space-around;
+ border-radius:17px;
+ cursor:pointer;
+ font-size:19px;
 }
 button{
- background:#20c997;
+ background:#087c68;
  border:0;
- padding:12px;
- border-radius:10px;
- font-weight:bold;
- color:#071b18;
+ color:white;
+ padding:15px;
+ width:100%;
+ border-radius:12px;
+ font-size:17px;
+ margin-top:12px;
 }
+input,select{
+ width:100%;
+ padding:15px;
+ margin-top:12px;
+ border-radius:10px;
+ border:0;
+ background:#192438;
+ color:white;
+ font-size:16px;
+}
+#form{display:none;margin-top:25px}
+nav{
+ display:flex;
+ justify-content:space-around;
+ background:#192438;
+ padding:20px 5px;
+ border-radius:15px;
+ margin-top:35px;
+}
+nav span{cursor:pointer}
+.small{color:#aab4c5}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -78,36 +95,109 @@ button{
 
 <div class="card">
 <div class="label">Total Wallet Balance</div>
-<div class="balance">$0.00</div>
-<div>Welcome to GTB Somali Wallet</div>
+<div class="balance" id="balance">$0.00</div>
+Welcome to Somali Wallet
 </div>
 
 <div class="actions">
-<div class="action"><div class="icon">📥</div>Deposit</div>
-<div class="action"><div class="icon">📤</div>Withdraw</div>
-<div class="action"><div class="icon">💸</div>Send</div>
-<div class="action"><div class="icon">🔄</div>Transfer</div>
+<div class="action" onclick="showForm('Deposit')">📥<br>Deposit</div>
+<div class="action" onclick="showForm('Withdraw')">📤<br>Withdraw</div>
+<div class="action" onclick="showForm('Send')">💸<br>Send</div>
+<div class="action" onclick="showForm('Transfer')">🔄<br>Transfer</div>
 </div>
 
-<h3>Payment Methods</h3>
+<div id="form">
+<h2 id="formTitle">Transaction</h2>
 
-<div class="method"><span>📱 ZAAD</span><span>→</span></div>
-<div class="method"><span>📱 EVC Plus</span><span>→</span></div>
-<div class="method"><span>📱 WAAFI</span><span>→</span></div>
-<div class="method"><span>₮ USDT</span><span>→</span></div>
+<input id="amount" type="number" placeholder="Enter Amount ($)">
 
-<h3>Recent Transactions</h3>
-<div class="method">
-<span>No transactions yet</span>
-<span>$0.00</span>
+<input id="phone" type="tel" placeholder="Phone Number">
+
+<select id="method">
+<option>ZAAD</option>
+<option>EVC Plus</option>
+<option>SAHAL</option>
+<option>WAAFI</option>
+</select>
+
+<button onclick="submitTransaction()">Continue</button>
+<button onclick="closeForm()" style="background:#293449">Cancel</button>
 </div>
 
-<div class="bottom">
-<span>🏠 Home</span>
-<span>💳 Wallet</span>
-<span>📊 History</span>
-<span>👤 Profile</span>
-</div>
+<h2>Payment Methods</h2>
+
+<div class="method" onclick="showForm('ZAAD Deposit')">📱 ZAAD →</div>
+<div class="method" onclick="showForm('EVC Deposit')">📱 EVC Plus →</div>
+<div class="method" onclick="showForm('SAHAL Deposit')">📱 SAHAL →</div>
+<div class="method" onclick="showForm('WAAFI Deposit')">📱 WAAFI →</div>
+
+<h2>Transaction History</h2>
+<div id="history" class="small">No transactions yet.</div>
+
+<nav>
+<span onclick="location.reload()">🏠 Home</span>
+<span onclick="showForm('Deposit')">💳 Wallet</span>
+<span onclick="document.getElementById('history').scrollIntoView()">📊 History</span>
+<span onclick="alert('Somali Wallet Profile')">👤 Profile</span>
+</nav>
+
+<script>
+let balance=Number(localStorage.getItem('walletBalance')||0);
+
+function updateBalance(){
+ document.getElementById('balance').innerText='$'+balance.toFixed(2);
+}
+
+function showForm(type){
+ document.getElementById('form').style.display='block';
+ document.getElementById('formTitle').innerText=type;
+ document.getElementById('form').scrollIntoView();
+}
+
+function closeForm(){
+ document.getElementById('form').style.display='none';
+}
+
+function submitTransaction(){
+ let amount=Number(document.getElementById('amount').value);
+ let phone=document.getElementById('phone').value;
+ let type=document.getElementById('formTitle').innerText;
+ let method=document.getElementById('method').value;
+
+ if(amount<=0){
+  alert('Enter a valid amount');
+  return;
+ }
+
+ if(!phone){
+  alert('Enter phone number');
+  return;
+ }
+
+ if(type.toLowerCase().includes('deposit')){
+  alert('Deposit request is a demo. Real payment integration is not connected.');
+ }else{
+  if(amount>balance){
+   alert('Insufficient balance');
+   return;
+  }
+  balance-=amount;
+  localStorage.setItem('walletBalance',balance);
+  updateBalance();
+ }
+
+ let item=document.createElement('div');
+ item.className='method';
+ item.innerText=type+' - $'+amount+' - '+method;
+ document.getElementById('history').prepend(item);
+
+ document.getElementById('amount').value='';
+ document.getElementById('phone').value='';
+ closeForm();
+}
+
+updateBalance();
+</script>
 
 </body>
 </html>
