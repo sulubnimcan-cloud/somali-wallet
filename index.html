@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTB Somali Wallet</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080d18;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:22px;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:27px;font-weight:bold;color:#36d6a0}
+.profile{background:#192438;padding:12px;border-radius:50%}
+.card{
+ background:linear-gradient(135deg,#087c68,#123b55);
+ padding:25px;
+ border-radius:22px;
+ margin-top:30px;
+}
+.label{color:#c9e9df}
+.balance{font-size:38px;font-weight:bold;margin:15px 0}
+.actions{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+ margin-top:25px;
+}
+.action{
+ background:#172235;
+ padding:15px 5px;
+ text-align:center;
+ border-radius:15px;
+ font-size:13px;
+}
+.icon{font-size:23px;margin-bottom:9px}
+h3{margin-top:35px}
+.method{
+ background:#172235;
+ padding:18px;
+ margin:12px 0;
+ border-radius:14px;
+ display:flex;
+ justify-content:space-between;
+}
+.bottom{
+ position:fixed;
+ bottom:0;left:0;right:0;
+ background:#111b2b;
+ padding:20px;
+ display:flex;
+ justify-content:space-around;
+}
+button{
+ background:#20c997;
+ border:0;
+ padding:12px;
+ border-radius:10px;
+ font-weight:bold;
+ color:#071b18;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Somali Wallet 🇸🇴</div>
+<div class="profile">👤</div>
+</header>
+
+<div class="card">
+<div class="label">Total Wallet Balance</div>
+<div class="balance">$0.00</div>
+<div>Welcome to GTB Somali Wallet</div>
+</div>
+
+<div class="actions">
+<div class="action"><div class="icon">📥</div>Deposit</div>
+<div class="action"><div class="icon">📤</div>Withdraw</div>
+<div class="action"><div class="icon">💸</div>Send</div>
+<div class="action"><div class="icon">🔄</div>Transfer</div>
+</div>
+
+<h3>Payment Methods</h3>
+
+<div class="method"><span>📱 ZAAD</span><span>→</span></div>
+<div class="method"><span>📱 EVC Plus</span><span>→</span></div>
+<div class="method"><span>📱 WAAFI</span><span>→</span></div>
+<div class="method"><span>₮ USDT</span><span>→</span></div>
+
+<h3>Recent Transactions</h3>
+<div class="method">
+<span>No transactions yet</span>
+<span>$0.00</span>
+</div>
+
+<div class="bottom">
+<span>🏠 Home</span>
+<span>💳 Wallet</span>
+<span>📊 History</span>
+<span>👤 Profile</span>
+</div>
+
+</body>
+</html>
